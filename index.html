@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulário de Registro de Clique</title>
+    <style>
+        body { font-family: Arial, sans-serif; display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 100vh; background-color: #f4f4f4; }
+        .container { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); text-align: center; }
+        button { padding: 10px 20px; font-size: 1.1em; background-color: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer; transition: background-color 0.3s; }
+        button:hover { background-color: #0056b3; }
+        p#mensagem { margin-top: 20px; color: green; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Formulário Simples</h1>
+        <form id="meuFormulario" action="/registrar-clique" method="POST">
+            <input type="text" name="nome" placeholder="Seu Nome (opcional)" style="margin-bottom: 15px; padding: 8px; border-radius: 4px; border: 1px solid #ccc;"><br>
+            
+            <button type="submit">CLICAR E REGISTRAR DATA/HORA</button>
+        </form>
+
+        <p id="mensagem"></p>
+    </div>
+
+    <script>
+        document.getElementById('meuFormulario').addEventListener('submit', function(event) {
+            // Este script apenas melhora a experiência do usuário, a lógica de data/hora está no Node.js
+            setTimeout(() => {
+                document.getElementById('mensagem').textContent = 'Registro enviado com sucesso! Verifique o console do servidor.';
+            }, 100); 
+        });
+    </script>
+</body>
+</html>
